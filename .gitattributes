@@ -1,0 +1,3 @@
+# Keep every file byte for byte as published: replay/MANIFEST.sha256 pins the sha256 of inputs/, src/ and scripts/,
+# and git's line-ending conversion on Windows (core.autocrlf) would change those hashes.
+* -text

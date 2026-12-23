@@ -1,0 +1,244 @@
+{
+ "i_delete_25_branches_all_certs": {
+  "victims": [
+   "q2-0-10|110211",
+   "q2-0-1|011202",
+   "q2-0-1|012011",
+   "q2-0-1|012112",
+   "q2-0-1|100021",
+   "q2-0-1|110112",
+   "q2-0-28|001022",
+   "q2-0-28|010012",
+   "q2-0-28|011102",
+   "q2-0-28|011202",
+   "q2-0-28|100202",
+   "q2-0-28|110012",
+   "q2-0-28|121211",
+   "q2-0-30|010010",
+   "q2-0-30|010101",
+   "q2-0-3|110121",
+   "q2-0-4|011021",
+   "q2-0-4|120112",
+   "q2-0-5|101120",
+   "q2-0-5|101210",
+   "q2-0-5|102020",
+   "q2-0-5|111121",
+   "q2-0-5|122221",
+   "q2-0-6|000122",
+   "q2-0-6|100210"
+  ],
+  "reported": [
+   "q2-0-10|110211",
+   "q2-0-1|011202",
+   "q2-0-1|012011",
+   "q2-0-1|012112",
+   "q2-0-1|100021",
+   "q2-0-1|110112",
+   "q2-0-28|001022",
+   "q2-0-28|010012",
+   "q2-0-28|011102",
+   "q2-0-28|011202",
+   "q2-0-28|100202",
+   "q2-0-28|110012",
+   "q2-0-28|121211",
+   "q2-0-30|010010",
+   "q2-0-30|010101",
+   "q2-0-3|110121",
+   "q2-0-4|011021",
+   "q2-0-4|120112",
+   "q2-0-5|101120",
+   "q2-0-5|101210",
+   "q2-0-5|102020",
+   "q2-0-5|111121",
+   "q2-0-5|122221",
+   "q2-0-6|000122",
+   "q2-0-6|100210"
+  ],
+  "exact": true,
+  "derived_uncovered": [],
+  "banks_open": [
+   "q2-0-1",
+   "q2-0-3",
+   "q2-0-4",
+   "q2-0-5",
+   "q2-0-6",
+   "q2-0-10",
+   "q2-0-28",
+   "q2-0-30"
+  ]
+ },
+ "ib_delete_canonical_of_single_cert_branches": {
+  "n_single_cert_branches": 1,
+  "victims": [
+   "q2-0-10|010010"
+  ],
+  "reported": [
+   "q2-0-10|010010"
+  ],
+  "exact": true
+ },
+ "ic_delete_25_random_single_certs": {
+  "branches_losing_their_last_cert": [],
+  "reported": [],
+  "exact": true,
+  "note": "random single certificates: branches have many certificates so usually none is uncovered; the audit must equal the harness set"
+ },
+ "ii_flip_25_random_EXCL_to_H36_HIT": {
+  "flipped_recs": [
+   17,
+   296,
+   438,
+   521,
+   586,
+   624,
+   690,
+   904,
+   1213,
+   1366,
+   2056,
+   2264,
+   3494,
+   5300,
+   5658,
+   5771,
+   5805,
+   6034,
+   6332,
+   6454,
+   6468,
+   6620,
+   6739,
+   7299,
+   7502
+  ],
+  "expected_lost": [],
+  "reported": [],
+  "reported_ledger_side": [],
+  "exact": true,
+  "ledger_certs_not_rederived": 200
+ },
+ "iib_flip_25_targeted": {
+  "flipped_recs": [
+   3033,
+   3034,
+   3035,
+   3163,
+   3164,
+   3402,
+   3403,
+   3404,
+   3534,
+   3535,
+   3536,
+   3636,
+   3638,
+   3720,
+   3721,
+   3722,
+   3877,
+   3878
+  ],
+  "n_flips": 18,
+  "expected_lost": [
+   "q2-0-5|011211"
+  ],
+  "n_expected_lost": 1,
+  "reported": [
+   "q2-0-5|011211"
+  ],
+  "exact": true,
+  "banks_open": [
+   "q2-0-5"
+  ]
+ },
+ "iii_single_tight_flag_flips": {
+  "n": 72,
+  "all_exact": true,
+  "nonempty": [
+   {
+    "bank": "q2-0-10",
+    "slice": "00",
+    "was_tight": true,
+    "expected": [
+     "q2-0-10|010010"
+    ],
+    "reported": [
+     "q2-0-10|010010"
+    ],
+    "exact": true
+   }
+  ],
+  "examples": [
+   {
+    "bank": "q2-0-1",
+    "slice": "00",
+    "was_tight": true,
+    "expected": [],
+    "reported": [],
+    "exact": true
+   },
+   {
+    "bank": "q2-0-1",
+    "slice": "01",
+    "was_tight": true,
+    "expected": [],
+    "reported": [],
+    "exact": true
+   },
+   {
+    "bank": "q2-0-1",
+    "slice": "02",
+    "was_tight": true,
+    "expected": [],
+    "reported": [],
+    "exact": true
+   }
+  ]
+ },
+ "iii_b_multi_flip": {
+  "branch": "q2-0-10|010010",
+  "flipped": [
+   "q2-0-10@00"
+  ],
+  "expected": [
+   "q2-0-10|010010"
+  ],
+  "reported": [
+   "q2-0-10|010010"
+  ],
+  "exact": true
+ },
+ "iv_flip_81_certificates_of_the_only81_branches": {
+  "n_rows_flipped": 244,
+  "branches": [
+   "q2-0-10|102211",
+   "q2-0-10|102222",
+   "q2-0-30|010111",
+   "q2-0-30|010122",
+   "q2-0-30|102211",
+   "q2-0-30|102222",
+   "q2-0-30|112011",
+   "q2-0-30|112022",
+   "q2-0-30|122111",
+   "q2-0-30|122122"
+  ],
+  "reported": [
+   "q2-0-10|102211",
+   "q2-0-10|102222",
+   "q2-0-30|010111",
+   "q2-0-30|010122",
+   "q2-0-30|102211",
+   "q2-0-30|102222",
+   "q2-0-30|112011",
+   "q2-0-30|112022",
+   "q2-0-30|122111",
+   "q2-0-30|122122"
+  ],
+  "exact": true,
+  "banks_open": [
+   "q2-0-10",
+   "q2-0-30"
+  ]
+ },
+ "all_pass": true
+}

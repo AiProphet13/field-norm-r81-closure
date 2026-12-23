@@ -1,0 +1,144 @@
+--- a/lift81q2.cpp
++++ b/lift81q2.cpp
+@@ -1,6 +1,8 @@
+ 
+ #include <bits/stdc++.h>
+ using namespace std;
++#define MUST(x) do { if (!(x)) { cerr << "FAIL " #x "\n"; abort(); } } while(0)
++// MUST is assert() that is always evaluated (also with -DNDEBUG): used where the checked expression has a side effect
+ 
+ // Exact 81-point bit-sliced F3 vector (two uint64_t limbs: lo=bits 0..63, hi=bits 64..80)
+ struct Vec81 {
+@@ -280,16 +282,16 @@
+         auto base81 = [&](int c1, int c2) {
+             Basis B = init_lin(Q, ML, MH);
+             assert(B.dim == 5 && B.piv[4] < 24);
+-            assert(insert_rref(B, evec(j0), ML, MH));
+-            assert(insert_rref(B, evec(j1), ML, MH));
++            MUST(insert_rref(B, evec(j0), ML, MH));
++            MUST(insert_rref(B, evec(j1), ML, MH));
+             Vec81 w{}; for (int i=0;i<81;i++) v_set(w, i, (Q[i][fc] + c1*((Q[i][j0]*Q[i][j0]+2)%3) + c2*((Q[i][j1]*Q[i][j1]+2)%3)) % 3);
+-            assert(insert_rref(B, v_sq(w), ML, MH));
++            MUST(insert_rref(B, v_sq(w), ML, MH));
+             assert(B.dim == 8 && B.piv[4] < 24 && B.piv[5] >= 24 && B.piv[5] < 36 && B.piv[6] >= 36 && B.piv[7] >= 36);
+             return B;
+         };
+         // H36 base: rows 0..5 of any variant (identical subspace on H36)
+         Basis B0_36{};
+-        { Basis b0 = base81(0,0); for (int r = 0; r < 6; ++r) assert(insert_rref(B0_36, v_mask(b0.row[r], MASK36, 0), MASK36, 0));
++        { Basis b0 = base81(0,0); for (int r = 0; r < 6; ++r) MUST(insert_rref(B0_36, v_mask(b0.row[r], MASK36, 0), MASK36, 0));
+           assert(B0_36.dim == 6 && B0_36.piv[4] < 24 && B0_36.piv[5] >= 24); }
+ 
+         // ---- STAGE H36 pass 1 (as the pack: first hit per W3) ----
+@@ -303,11 +305,11 @@
+             unordered_set<BasisKey, BasisKeyHash> seen1;
+             for (auto u : start[i]) for (int a = 0; a < 3; a++) {
+                 Basis B1 = B0_36; Vec81 w = klift(u, B0_36, 5, a, MASK36, 0);
+-                assert(insert_rref(B1, v_sq(w), MASK36, 0));
++                MUST(insert_rref(B1, v_sq(w), MASK36, 0));
+                 if (!seen1.insert(make_key(B1)).second) continue;
+                 for (auto& e : edge12[i]) if (u2_init[e.id]) for (int c = 0; c < 3; c++) {
+                     Basis B2 = B1; Vec81 w2 = klift(e.u, B1, 6, c, MASK36, 0);
+-                    assert(insert_rref(B2, v_sq(w2), MASK36, 0));
++                    MUST(insert_rref(B2, v_sq(w2), MASK36, 0));
+                     if (seen2_36[e.id].insert(make_key(B2)).second) l2_36[e.id].push_back(B2);
+                 }
+             }
+@@ -318,7 +320,7 @@
+                 if (alive_36[e.id]) break;
+                 for (int c = 0; c < 3; c++) {
+                     Basis B3 = B2; Vec81 w = klift(e.u, B2, 7, c, MASK36, 0);
+-                    assert(insert_rref(B3, v_sq(w), MASK36, 0));
++                    MUST(insert_rref(B3, v_sq(w), MASK36, 0));
+                     Vec81 g = v_norm(reduce_vec(t36, B3, MASK36, 0)); assert(v_first_nz(g) >= 0);
+                     for (auto v : top[e.id]) {
+                         for (int a = 0; a < 3; a++) {
+@@ -343,7 +345,7 @@
+                 bool ok2 = false;
+                 for (int c = 0; c < 3; c++) {
+                     Basis B3 = B2; Vec81 w = klift(e.u, B2, 7, c, MASK36, 0);
+-                    assert(insert_rref(B3, v_sq(w), MASK36, 0));
++                    MUST(insert_rref(B3, v_sq(w), MASK36, 0));
+                     Vec81 g = v_norm(reduce_vec(t36, B3, MASK36, 0)); assert(v_first_nz(g) >= 0);
+                     vector<pair<Vec81,int>> hits;
+                     for (auto v : top[e.id]) for (int a = 0; a < 3; a++) {
+@@ -377,7 +379,7 @@
+                     for (auto u : start[i]) for (int a = 0; a < 27; a++) {
+                         Basis B1 = B0_81;
+                         Vec81 w = klift(u, B0_81, 5, a, ML, MH);
+-                        assert(insert_rref(B1, v_sq(w), ML, MH));
++                        MUST(insert_rref(B1, v_sq(w), ML, MH));
+                         assert(B1.dim == 9 && B1.piv[5] < 24 && B1.piv[7] >= 36);
+                         if (!seen1.insert(make_key(B1)).second) continue;
+                         Basis B1_36 = trunc36(B1);
+@@ -385,12 +387,12 @@
+                             for (int c36 = 0; c36 < 3; c36++) {
+                                 Basis B2_36 = B1_36;
+                                 Vec81 w2_36 = klift(e.u, B1_36, 6, c36, MASK36, 0);
+-                                assert(insert_rref(B2_36, v_sq(w2_36), MASK36, 0));
++                                MUST(insert_rref(B2_36, v_sq(w2_36), MASK36, 0));
+                                 if (!good_b2[e.id].count(make_key(B2_36))) continue;
+                                 for (int c81 = 0; c81 < 9; c81++) {
+                                     Basis B2 = B1;
+                                     Vec81 w2 = klift(e.u, B1, 6, c36 + 3 * c81, ML, MH);
+-                                    assert(insert_rref(B2, v_sq(w2), ML, MH));
++                                    MUST(insert_rref(B2, v_sq(w2), ML, MH));
+                                     assert(B2.dim == 10 && B2.piv[8] >= 36);
+                                     if (seen2_81[e.id].insert(make_key(B2)).second) { l2_81[e.id].push_back(B2); n_b2_81++; }
+                                 }
+@@ -406,13 +408,13 @@
+                             for (int c36 = 0; c36 < 3 && !hit81; c36++) {
+                                 Basis B3_36 = B2_36;
+                                 Vec81 w3_36 = klift(e.u, B2_36, 7, c36, MASK36, 0);
+-                                assert(insert_rref(B3_36, v_sq(w3_36), MASK36, 0));
++                                MUST(insert_rref(B3_36, v_sq(w3_36), MASK36, 0));
+                                 auto it = good_b3[e.id].find(make_key(B3_36));
+                                 if (it == good_b3[e.id].end()) continue;
+                                 for (int c81 = 0; c81 < 9 && !hit81; c81++) {
+                                     Basis B3 = B2;
+                                     Vec81 w3 = klift(e.u, B2, 7, c36 + 3 * c81, ML, MH);
+-                                    assert(insert_rref(B3, v_sq(w3), ML, MH));
++                                    MUST(insert_rref(B3, v_sq(w3), ML, MH));
+                                     assert(B3.dim == 11 && B3.piv[9] >= 36);
+                                     n_b3_81++;
+                                     Vec81 g81 = v_norm(reduce_vec(t81, B3, ML, MH));
+@@ -436,7 +438,7 @@
+                  << " sec=" << fixed << setprecision(2) << (nowsec() - tv) << " => " << (hit ? "HIT_81" : (cnt36 == 0 ? "EXCLUDED_36" : "EXCLUDED_81")) << endl;
+         }
+         bool excl = (nhit == 0);
+-        cout << "VERDICT81 " << name << " " << (excl ? "EXCLUDED_81" : "HIT_81") << " variants_run=" << nvar << " hits=" << nhit
++        cout << "VERDICT81 " << name << " " << (excl ? (nvar == 9 ? "EXCLUDED_81" : "EXCLUDED_81_PARTIAL") : "HIT_81") << " variants_run=" << nvar << " hits=" << nhit
+              << " hits_nonzero_variants=" << nhit_q2 << " total_sec=" << fixed << setprecision(2) << (nowsec() - T0) << endl;
+         if (excl) nExcl++; nDone++;
+     }
+--- a/q2_reuse_face.cpp
++++ b/q2_reuse_face.cpp
+@@ -1,6 +1,8 @@
+ 
+ #include <bits/stdc++.h>
+ using namespace std;
++#define MUST(x) do { if (!(x)) { cerr << "FAIL " #x "\n"; abort(); } } while(0)
++// MUST is assert() that is always evaluated (also with -DNDEBUG): used where the checked expression has a side effect
+ using U=unsigned __int128;
+ static inline int ctz128(U x){uint64_t lo=(uint64_t)x;return lo?__builtin_ctzll(lo):64+__builtin_ctzll((uint64_t)(x>>64));}
+ 
+@@ -173,16 +175,16 @@
+    bool useful=false;for(auto e:edge12[i])if(useful2[e.id])useful=true;if(!useful)continue;
+    unordered_set<BasisKey,BasisKeyHash> seen1;
+    for(auto u:start[i])for(int a=0;a<nk;a++){
+-    Basis B1=B036;Vec w=klift(u,B036,5,a);assert(insert_rref(B1,v_sq(w),mask36));if(!seen1.insert(make_key(B1)).second)continue;
++    Basis B1=B036;Vec w=klift(u,B036,5,a);MUST(insert_rref(B1,v_sq(w),mask36));if(!seen1.insert(make_key(B1)).second)continue;
+     for(auto e:edge12[i])if(useful2[e.id])for(int c=0;c<nk;c++){
+-      Basis B2=B1;auto w2=klift(e.u,B1,6,c);assert(insert_rref(B2,v_sq(w2),mask36));if(seen2[e.id].insert(make_key(B2)).second)l2[e.id].push_back(B2);
++      Basis B2=B1;auto w2=klift(e.u,B1,6,c);MUST(insert_rref(B2,v_sq(w2),mask36));if(seen2[e.id].insert(make_key(B2)).second)l2[e.id].push_back(B2);
+     }
+    }
+   }
+   vector<char> next(V3.size(),0);long long trials=0,total2=0;for(int i:selected)if(useful2[i]){
+    total2+=l2[i].size();for(auto e:edge23[i])if(alive[e.id]&&!next[e.id])for(auto& B2:l2[i]){
+     if(next[e.id])break;for(int c=0;c<nk;c++){
+-      Basis B3=B2;auto w=klift(e.u,B2,7,c);assert(insert_rref(B3,v_sq(w),mask36));++trials;
++      Basis B3=B2;auto w=klift(e.u,B2,7,c);MUST(insert_rref(B3,v_sq(w),mask36));++trials;
+       auto g=v_norm(reduce_vec(t36,B3,mask36));assert(g.p|g.m);
+       for(auto v:top[e.id]){
+        for(int a=0;a<nk;a++){auto w4=klift(v,B3,8,a);if(v_norm(reduce_vec(v_sq(w4),B3,mask36))==g){next[e.id]=1;break;}}if(next[e.id])break;

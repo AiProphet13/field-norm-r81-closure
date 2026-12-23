@@ -1,0 +1,188 @@
+{
+ "banks": {
+  "q2-0-1": {
+   "counts": {
+    "dep_nonplain": 15,
+    "indep_plain": 36,
+    "indep_nonplain": 288,
+    "dep_plain": 1
+   },
+   "nonplain": 303,
+   "derived_cert_counts": {
+    "D": 63,
+    "H": 5024,
+    "81": 1872
+   },
+   "canonical_kind_H_81_D": {
+    "D": 15,
+    "H": 288
+   },
+   "uncovered_ledger": [],
+   "uncovered_derived": [],
+   "verdict": "CLOSED"
+  },
+  "q2-0-3": {
+   "counts": {
+    "dep_nonplain": 15,
+    "indep_plain": 36,
+    "indep_nonplain": 288,
+    "dep_plain": 1
+   },
+   "nonplain": 303,
+   "derived_cert_counts": {
+    "D": 63,
+    "H": 5792,
+    "81": 992
+   },
+   "canonical_kind_H_81_D": {
+    "D": 15,
+    "H": 288
+   },
+   "uncovered_ledger": [],
+   "uncovered_derived": [],
+   "verdict": "CLOSED"
+  },
+  "q2-0-4": {
+   "counts": {
+    "dep_nonplain": 15,
+    "indep_plain": 36,
+    "indep_nonplain": 288,
+    "dep_plain": 1
+   },
+   "nonplain": 303,
+   "derived_cert_counts": {
+    "D": 63,
+    "H": 6112,
+    "81": 896
+   },
+   "canonical_kind_H_81_D": {
+    "D": 15,
+    "H": 288
+   },
+   "uncovered_ledger": [],
+   "uncovered_derived": [],
+   "verdict": "CLOSED"
+  },
+  "q2-0-5": {
+   "counts": {
+    "dep_nonplain": 15,
+    "indep_plain": 36,
+    "indep_nonplain": 288,
+    "dep_plain": 1
+   },
+   "nonplain": 303,
+   "derived_cert_counts": {
+    "D": 56,
+    "H": 5136,
+    "81": 1676
+   },
+   "canonical_kind_H_81_D": {
+    "D": 15,
+    "H": 288
+   },
+   "uncovered_ledger": [],
+   "uncovered_derived": [],
+   "verdict": "CLOSED"
+  },
+  "q2-0-6": {
+   "counts": {
+    "dep_nonplain": 15,
+    "indep_plain": 36,
+    "indep_nonplain": 288,
+    "dep_plain": 1
+   },
+   "nonplain": 303,
+   "derived_cert_counts": {
+    "D": 63,
+    "H": 5008,
+    "81": 2032
+   },
+   "canonical_kind_H_81_D": {
+    "D": 15,
+    "H": 288
+   },
+   "uncovered_ledger": [],
+   "uncovered_derived": [],
+   "verdict": "CLOSED"
+  },
+  "q2-0-10": {
+   "counts": {
+    "dep_nonplain": 15,
+    "indep_plain": 36,
+    "indep_nonplain": 288,
+    "dep_plain": 1
+   },
+   "nonplain": 303,
+   "derived_cert_counts": {
+    "D": 49,
+    "81": 2848,
+    "H": 3552
+   },
+   "canonical_kind_H_81_D": {
+    "D": 15,
+    "H": 286,
+    "81": 2
+   },
+   "uncovered_ledger": [],
+   "uncovered_derived": [],
+   "verdict": "CLOSED"
+  },
+  "q2-0-28": {
+   "counts": {
+    "dep_nonplain": 15,
+    "indep_plain": 36,
+    "indep_nonplain": 288,
+    "dep_plain": 1
+   },
+   "nonplain": 303,
+   "derived_cert_counts": {
+    "D": 63,
+    "H": 3904,
+    "81": 2940
+   },
+   "canonical_kind_H_81_D": {
+    "D": 15,
+    "H": 288
+   },
+   "uncovered_ledger": [],
+   "uncovered_derived": [],
+   "verdict": "CLOSED"
+  },
+  "q2-0-30": {
+   "counts": {
+    "dep_nonplain": 15,
+    "indep_plain": 36,
+    "indep_nonplain": 288,
+    "dep_plain": 1
+   },
+   "nonplain": 303,
+   "derived_cert_counts": {
+    "D": 56,
+    "81": 3072,
+    "H": 3968
+   },
+   "canonical_kind_H_81_D": {
+    "D": 15,
+    "H": 280,
+    "81": 8
+   },
+   "uncovered_ledger": [],
+   "uncovered_derived": [],
+   "verdict": "CLOSED"
+  }
+ },
+ "problems": [],
+ "totals": {
+  "branches_nonplain": 2424,
+  "ledger_certs_not_rederived": 0,
+  "derived_certs_not_in_ledger": 0,
+  "uncovered_ledger": 0,
+  "uncovered_derived": 0,
+  "ledger_missing_branch": 0,
+  "ledger_total_certs": 55300,
+  "derived_total_certs": 55300
+ },
+ "uncovered_ledger": [],
+ "uncovered_derived": [],
+ "all_closed": true
+}

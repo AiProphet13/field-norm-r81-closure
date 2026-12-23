@@ -1,0 +1,25 @@
+{
+ "records": 1174,
+ "match": 1174,
+ "mismatch": [],
+ "no_own_variant": [],
+ "frame_bad": 0,
+ "nonplain_records": 1069,
+ "plain_records": 105,
+ "hit_dist": {
+  "1": 1174
+ },
+ "by_variant": {
+  "2": 192,
+  "7": 98,
+  "1": 201,
+  "5": 88,
+  "0": 105,
+  "8": 148,
+  "6": 120,
+  "4": 130,
+  "3": 92
+ },
+ "mismatch_n": 0,
+ "own_variant_status_HIT81_all": true
+}

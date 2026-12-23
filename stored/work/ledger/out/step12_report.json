@@ -1,0 +1,220 @@
+{
+ "q2-0-1": {
+  "counts": {
+   "plain_indep": 36,
+   "plain_dep": 1,
+   "indep_nonplain": 288,
+   "dep_nonplain": 15,
+   "total": 340
+  },
+  "matches_arch": true,
+  "redundant_tuples": 8,
+  "n_tuples_total": 364,
+  "tuples_per_space": {
+   "2": 16,
+   "1": 324
+  },
+  "redundant_list": [
+   "000001",
+   "000010",
+   "010000",
+   "010001",
+   "010002",
+   "100000",
+   "100010",
+   "100020"
+  ]
+ },
+ "q2-0-3": {
+  "counts": {
+   "plain_indep": 36,
+   "plain_dep": 1,
+   "indep_nonplain": 288,
+   "dep_nonplain": 15,
+   "total": 340
+  },
+  "matches_arch": true,
+  "redundant_tuples": 8,
+  "n_tuples_total": 364,
+  "tuples_per_space": {
+   "2": 16,
+   "1": 324
+  },
+  "redundant_list": [
+   "000001",
+   "000010",
+   "010000",
+   "010001",
+   "010002",
+   "100000",
+   "100010",
+   "100020"
+  ]
+ },
+ "q2-0-4": {
+  "counts": {
+   "plain_indep": 36,
+   "plain_dep": 1,
+   "indep_nonplain": 288,
+   "dep_nonplain": 15,
+   "total": 340
+  },
+  "matches_arch": true,
+  "redundant_tuples": 8,
+  "n_tuples_total": 364,
+  "tuples_per_space": {
+   "2": 16,
+   "1": 324
+  },
+  "redundant_list": [
+   "000001",
+   "000010",
+   "010000",
+   "010001",
+   "010002",
+   "100000",
+   "100010",
+   "100020"
+  ]
+ },
+ "q2-0-5": {
+  "counts": {
+   "plain_indep": 36,
+   "plain_dep": 1,
+   "indep_nonplain": 288,
+   "dep_nonplain": 15,
+   "total": 340
+  },
+  "matches_arch": true,
+  "redundant_tuples": 8,
+  "n_tuples_total": 364,
+  "tuples_per_space": {
+   "2": 16,
+   "1": 324
+  },
+  "redundant_list": [
+   "000001",
+   "000010",
+   "010000",
+   "010001",
+   "010002",
+   "100000",
+   "100010",
+   "100020"
+  ]
+ },
+ "q2-0-6": {
+  "counts": {
+   "plain_indep": 36,
+   "plain_dep": 1,
+   "indep_nonplain": 288,
+   "dep_nonplain": 15,
+   "total": 340
+  },
+  "matches_arch": true,
+  "redundant_tuples": 8,
+  "n_tuples_total": 364,
+  "tuples_per_space": {
+   "2": 16,
+   "1": 324
+  },
+  "redundant_list": [
+   "000001",
+   "000010",
+   "010000",
+   "010001",
+   "010002",
+   "100000",
+   "100010",
+   "100020"
+  ]
+ },
+ "q2-0-10": {
+  "counts": {
+   "plain_indep": 36,
+   "plain_dep": 1,
+   "indep_nonplain": 288,
+   "dep_nonplain": 15,
+   "total": 340
+  },
+  "matches_arch": true,
+  "redundant_tuples": 8,
+  "n_tuples_total": 364,
+  "tuples_per_space": {
+   "2": 16,
+   "1": 324
+  },
+  "redundant_list": [
+   "000001",
+   "000010",
+   "010000",
+   "010001",
+   "010002",
+   "100000",
+   "100010",
+   "100020"
+  ]
+ },
+ "q2-0-28": {
+  "counts": {
+   "plain_indep": 36,
+   "plain_dep": 1,
+   "indep_nonplain": 288,
+   "dep_nonplain": 15,
+   "total": 340
+  },
+  "matches_arch": true,
+  "redundant_tuples": 8,
+  "n_tuples_total": 364,
+  "tuples_per_space": {
+   "2": 16,
+   "1": 324
+  },
+  "redundant_list": [
+   "000001",
+   "000010",
+   "010000",
+   "010001",
+   "010002",
+   "100000",
+   "100010",
+   "100020"
+  ]
+ },
+ "q2-0-30": {
+  "counts": {
+   "plain_indep": 36,
+   "plain_dep": 1,
+   "indep_nonplain": 288,
+   "dep_nonplain": 15,
+   "total": 340
+  },
+  "matches_arch": true,
+  "redundant_tuples": 8,
+  "n_tuples_total": 364,
+  "tuples_per_space": {
+   "2": 16,
+   "1": 324
+  },
+  "redundant_list": [
+   "000001",
+   "000010",
+   "010000",
+   "010001",
+   "010002",
+   "100000",
+   "100010",
+   "100020"
+  ]
+ },
+ "label_formula": {
+  "checked": 26208,
+  "mismatches": 0
+ },
+ "bijection": {
+  "checked": 10368,
+  "failed": 0,
+  "details": []
+ },
+ "all_ok": true
+}
