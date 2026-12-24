@@ -45,6 +45,7 @@ g++ -O2 -std=c++17 -static -include cassert -o bin/X.exe src/X.cpp      X = tigh
 See the stage wall times in `replay/REPLAY_RESULT.md`. No stage is near the 40 minute limit.
 
 ## What this replay does NOT establish (read with GLOBAL-PREMISES.md)
+- Scope: this replay covers only the eight q2 banks of the 7-gate exclusion. It does not cover R >= 7, the other 674 classes, the class q1-0, or the upper bound R <= 8 (the 8-gate circuit is checked separately, by `circuit8/check_circuit8.py`; see the table at the top of `README.md`).
 - Shared code: the pipeline (common.py chart, `cls.cpp`, `tight_a`/`tight_b`, `lift81q2`, `q2_reuse_face`) and the auditor's group code are one family; a replay repeats them, it does not independently re-derive them. Independent cross-checks live elsewhere (h36x exact 36-point engine, e2e planted circuits, review81 mutants).
 - Soundness is only as strong as the programs' own code: the replay cannot catch a flaw in lift81q2's logic that is the same on every run (its 25-mutant test and the planted controls are what speak for it).
 - Known hazards of the programs: `q3_terminal_v2_ids.txt` is not validated against the target in lift81q2 (still open; the replay builds the pairs itself and the pairing was audited separately). The 13 + 3 side-effect `assert()` calls and the `--variants` subset verdict were fixed in this published copy (`MUST`, `EXCLUDED_81_PARTIAL`); this replay runs all nine variants and requires `variants_run=9`.

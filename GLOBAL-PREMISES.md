@@ -1,6 +1,6 @@
 # What "R(N81/3) = 8 (computer-assisted, no Lean)" rests on (worker "premises", 2026-12-22 evening)
 
-SNAPSHOT NOTE FOR THIS REPOSITORY: this is the lab's premises note as written around the q2 rebuild. It mentions folders and files of the lab package that are not in this repository (CH/..., work/premises/, scratchpad paths), and its '9 open' status line is closed by this repository only for the eight q2 banks (the other classes are premises taken from earlier packs).
+SNAPSHOT NOTE FOR THIS REPOSITORY: this is the lab's premises note as written around the q2 rebuild. It mentions folders and files of the lab package that are not in this repository (CH/..., work/premises/, scratchpad paths), and its '9 open' status line is closed by this repository only for the eight q2 banks (the other classes are premises taken from earlier packs). The 8-gate circuit mentioned under premise 7 and item (10b) is now in this repository (`circuit8/`) with a stand-alone checker; the lab script `verify_tower8_independent.py` named there is not.
 
 Lab Eden. Nothing here is published or promoted. This file lists every premise of the final statement, how each was
 checked on this PC, and what is only read from text. UPDATE 23:40 (lead): this file was written by the premises worker while the q2 rebuild was still running;

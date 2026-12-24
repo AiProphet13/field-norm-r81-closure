@@ -1,12 +1,20 @@
-# R(N81/3) = 8 (computer-assisted, 683/683 classes replayed locally)
+# R(N81/3) = 8 (computer-assisted, not human-reviewed), only partly reproducible from this repository
 
-> **Read this first.** This repository reproduces only the eight q2 banks (2,424 branches, 55,300 certificates) of the 7-square exclusion. The other 674 classes (from earlier packs) and the class q1-0 (a separate route with open gaps) were replayed on the author's PC but are NOT reproducible from this repository, and the claim R(N81/3) = 8 depends on them and on the premises in `GLOBAL-PREMISES.md`.
+> **Read this first.** The claim has two halves, an upper bound and a lower bound, and this repository lets you re-check only some of it. Whatever is marked "No" or "Only partly" below was run on the author's PC only and cannot be re-run from this repository.
+
+### What you can and cannot reproduce from this repository
+| # | part of the claim | reproducible here? |
+|---|---|---|
+| i | R <= 8: a circuit with 8 square gates computes N | **Yes.** `circuit8/` holds the circuit and a stand-alone checker (about 1 second). |
+| ii | No circuit with 6 or fewer gates (R >= 7) | **No.** Premise 1 of `GLOBAL-PREMISES.md`: a search script of an earlier pack was re-run on the author's PC, plus written arguments. The script is not in this repository. |
+| iii | No circuit with 7 gates | **Only partly.** The eight q2 banks (2,424 branches, 55,300 certificates) replay here (`replay/`). The other 674 classes (from earlier packs) and the class q1-0 were replayed on the author's PC only and are NOT reproducible from this repository. q1-0 rests on code from a chat transcript with open rigor gaps (`GLOBAL-PREMISES.md`, premise 6). |
+| iv | So R(N81/3) = 8 | A computer-assisted claim that depends on rows ii and iii and on the premises in `GLOBAL-PREMISES.md` (among them the reduction to at most four first-layer forms and the partition into 683 classes). Not a Lean or other machine-checked proof; no outside human review yet. |
 
 **Status:** computer-assisted exhaustive search. It is NOT a Lean or other machine-checked proof, and it has had no outside human review yet.
 
 ## What is claimed
 For the field norm N(X) = X^40 on F81 = F3[t]/(t^4+t-1), seen as a function on the 81 points of F3^4, R(N81/3) is the least number of square gates (gate j computes u_j^2 over F3 with u_j affine in the inputs and the earlier gates; the output is affine in the gates) that compute N.
-The claim is R(N81/3) = 8: a circuit with 8 gates exists, and no circuit with 7 gates exists. The 7-gate exclusion is organised by 683 classes of "first-layer form banks" (orbits of the 320 symmetries of N). 674 classes come from earlier packs, class q1-0 from a separate route, and the eight q2 banks (q2-0-1, -3, -4, -5, -6, -10, -28, -30) from the work replayed in this repository. All 683 were replayed on the author's PC. The result holds under the premises listed in `GLOBAL-PREMISES.md` (notably R >= 7 and the reduction to at most four first-layer forms).
+The claim is R(N81/3) = 8: a circuit with 8 gates exists (checked here, `circuit8/`), and no circuit with 7 gates exists (only partly reproducible here, see the table above). The 7-gate exclusion is organised by 683 classes of "first-layer form banks" (orbits of the 320 symmetries of N). 674 classes come from earlier packs, class q1-0 from a separate route, and the eight q2 banks (q2-0-1, -3, -4, -5, -6, -10, -28, -30) from the work replayed in this repository. All 683 were replayed on the author's PC. The result holds under the premises listed in `GLOBAL-PREMISES.md` (notably R >= 7 and the reduction to at most four first-layer forms).
 
 ## The q2 part (what this repository replays)
 * The eight q2 banks have 303 branches each, 2,424 in total, closed with 55,300 certificates; a separately written auditor re-derives every certificate (0 missing, 0 extra).
@@ -28,12 +36,21 @@ The claim is R(N81/3) = 8: a circuit with 8 gates exists, and no circuit with 7 
 | path | what |
 |---|---|
 | `README.md`, `PLAN.md`, `GLOBAL-PREMISES.md`, `REPLAY.md` | the claim, the argument and case counts, the premises, how to replay |
+| `circuit8/` | the 8-gate circuit (`norm8_circuit.json`), its stand-alone checker (`check_circuit8.py`, `--selftest`) and a short README: shows R <= 8 only |
 | `replay/` | the clean-room replay: `inputs/` (raw inputs), `src/` (6 C++ programs), `scripts/` (the worker scripts), `replay_all.py`, `run_folders.py`, `MANIFEST.sha256`, `REPLAY_RESULT.md`, `HARDENING.diff`, `make_package.py` (lab helper, not needed to replay) |
 | `stored/` | the stored results the replay compares with (same relative layout as the lab project: `shared/`, `work/...`); `stored/MANIFEST.sha256` pins them |
 
 The documents also mention `work/<name>/REPORT.md`, `shared/GAPS.md` and `logs/`: those are in the full lab package (530 files, worker reports and logs), which is not part of this repository.
 
-## Replay
+## Check the 8-gate circuit (R <= 8)
+Python 3 standard library only, no network; about 1 second. Run from the repository root:
+```
+python circuit8/check_circuit8.py              # last line: RESULT: PASS
+python circuit8/check_circuit8.py --selftest   # prints "mutants detected 80 of 81", last line: RESULT: PASS
+```
+This checks only the upper bound; see `circuit8/README.md`.
+
+## Replay (the q2 banks)
 Needs Python 3.12 with numpy and g++ (static linking). No network, nothing else.
 ```
 python replay/replay_all.py OUT_DIR --stored stored --workers 4
@@ -41,6 +58,7 @@ python replay/replay_all.py OUT_DIR --stored stored --workers 4
 `OUT_DIR` must be new and empty; the replay writes only there. It rebuilds every number from `replay/inputs` and compares with `stored/`: 44 checks, about 15 to 30 minutes. See `REPLAY.md` for the stages.
 
 ## Differences from the lab package
+* `circuit8/` is new in this repository: the circuit was built by a lab tool and converted into the format of `circuit8/check_circuit8.py`, a checker written for this repository. It is not part of the 44-check replay and is not listed in either MANIFEST.sha256.
 * Path constants in the scripts were replaced by placeholders (`C:/LAB/SCRATCH`, `C:/LAB/CLOSURE`); `replay_all.py` maps them to the output folder while staging, exactly as before.
 * `replay/src/lift81q2.cpp` and `replay/src/q2_reuse_face.cpp`: the `assert(insert_rref(...))` calls (13 and 3) are now `MUST(...)`, so a `-DNDEBUG` build cannot silently skip a basis insertion; `lift81q2` prints `EXCLUDED_81_PARTIAL` when fewer than nine variants were run. Nothing else changed (`replay/HARDENING.diff`). `q2_reuse_face.cpp` is therefore no longer byte-equal to the earlier pack's file.
 * `replay/MANIFEST.sha256` was regenerated for these files.
